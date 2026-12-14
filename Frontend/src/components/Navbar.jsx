@@ -1,17 +1,14 @@
 import { Link } from "react-router-dom";
 
-const Navbar = () => {
-  return (
-    <div className="max-w-6xl mx-auto px-4 tracking-tighter py-4 flex items-center justify-between">
-
-        <h1 className="font-semibold text-xl">Code ki pathshala</h1>
-        
-        <div className="flex gap-6">
-    <Link to="/">Home</Link>
-    <Link to="/create">Add a note</Link>
-        </div>
-    </div>
-  )
-}
-
-export default Navbar
+const Navbar = () => <aside className="sidebar">
+  <Link to="/" className="brand"><span className="brand-mark" /> MINO</Link>
+  <Link to="/create" className="new-note"><span className="plus">+</span>Add new</Link>
+  <div className="color-dots"><span /><span /><span /></div>
+  <nav className="side-links">
+    <Link to="/"><span className="side-icon">▧</span><span>My notes</span></Link>
+    <a href="#folders"><span className="side-icon">▤</span><span>Folders</span></a>
+    <a href="#archive"><span className="side-icon">□</span><span>Archive</span></a>
+  </nav>
+  <div className="upgrade">Keep every thought in one calm place.<button>Upgrade pro</button></div>
+</aside>;
+export default Navbar;

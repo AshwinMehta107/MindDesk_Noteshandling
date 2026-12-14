@@ -1,20 +1,9 @@
 import { Link } from "react-router-dom";
-
 function Cards({ data }) {
-  return (
-    <div className="bg-white p-4 rounded-xl">
-      <h1 className="text-lg font-semibold">{data.title}</h1>
-
-      <Link
-        to = {`/note/${data._id}`}
-        className="bg-blue-500 px-4 py-2 text-white rounded-lg my-2 text-xs font-semibold inline-block"
-      >
-        View Notes
-      </Link>
-    </div>
-  );
+  const date = data.createdAt ? new Date(data.createdAt).toLocaleDateString("en-GB") : "Today";
+  return <Link to={`/note/${data._id}`} className="note-card">
+    <span className="note-date">{date}</span><span className="note-action">↗</span>
+    <h3>{data.title}</h3><p className="note-copy">{data.content}</p><span className="note-footer">◷ &nbsp; just now</span>
+  </Link>;
 }
-
 export default Cards;
-
-

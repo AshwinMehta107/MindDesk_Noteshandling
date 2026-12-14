@@ -1,67 +1,8 @@
-import Navbar from "../components/Navbar";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
-
-
-
-const Create = () => {
-
-    const { handleSubmit, register, formState: { errors, isSubmitting } } = useForm();
-    const navigate = useNavigate();
-
-    async function handleData(data){
-    try {
-      await axios.post("http://localhost:3000/api/notes", data)
-      navigate('/')
-    } catch (error) {
-      console.error("Failed to create note:", error);
-    }
-  }
-
-  return (
-    <div className="bg-zinc-200 min-h-screen max-w-6xl mx-auto">
-      <Navbar />
-      <h1>Create a note</h1>
-      <form onSubmit = {handleSubmit(handleData)} className="flex flex-col gap-4 w-lg mx-auto my-12">
-        <h1 className="tracking-tighter font-semibold text-xl">Add a new Notes
-
-        </h1>
-
-
-        <div className="flex flex-col gap-2">
-          <label htmlFor="title">Title</label>
-          <input
-          {...register("title", { required: "A title is required" })}
-          className = "border border-zinc-700 px-4 py-2 rounded-xl text-sm"
-          type="text"
-           placeholder = "enter title"
-          id = "title"
-          />
-          {errors.title && <p className="text-sm text-red-600">{errors.title.message}</p>}
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <label htmlFor="content">content</label>
-          <textarea
-          {...register("content", { required: "Content is required" })}
-          className = "border border-zinc-700 px-4 py-2 rounded-xl text-sm"
-           placeholder = "enter a content"
-            id = "content"
-          />
-          {errors.content && <p className="text-sm text-red-600">{errors.content.message}</p>}
-
-        </div>
-
-        <button disabled={isSubmitting} className="bg-blue-500 px-4 py-2 text-white rounded-lg my-2 text-xs font-semibold w-fit disabled:opacity-50">
-          {isSubmitting ? "Creating..." : "Create note"}
-        </button>
-
-
-
-      </form>
-    </div>
-  );
-};
-
-export default Create;
+import { Link, useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
+const Create = () => { const {handleSubmit,register,formState:{errors,isSubmitting}}=useForm(); const navigate=useNavigate(); const [apiError,setApiError]=useState("");
+  const save=async data=>{try{setApiError("");await axios.post("http://localhost:3000/api/notes",data);navigate("/")}catch{setApiError("Unable to create the note. Please try again.")}};
+  return <div className="app-shell"><main className="workspace"><Navbar/><section className="content"><header className="topbar"><h1>NEW NOTE</h1><div className="profile"><span>Sayef mahmud</span><span className="avatar">SM</span></div></header><div className="form-page"><Link to="/" className="back-link">← Back to notes</Link><form className="form-card" onSubmit={handleSubmit(save)}><h2>Capture a thought</h2><p>A small place for your big ideas.</p>{apiError&&<p className="api-error">{apiError}</p>}<div className="form-group"><label htmlFor="title">Title</label><input id="title" placeholder="Give your note a title" {...register("title",{required:"A title is required"})}/>{errors.title&&<p className="field-error">{errors.title.message}</p>}</div><div className="form-group"><label htmlFor="content">Your note</label><textarea id="content" placeholder="Start writing..." {...register("content",{required:"Content is required"})}/>{errors.content&&<p className="field-error">{errors.content.message}</p>}</div><button className="primary-button" disabled={isSubmitting}>{isSubmitting?"Creating...":"Create note"}</button></form></div></section></main></div>}; export default Create;

@@ -1,0 +1,36 @@
+.auth-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at top left, #dbe4f9, transparent 60%), #eff1f5;
+}
+.auth-card.form-card {
+  width: min(100%, 420px);
+  padding: clamp(22px, 5vw, 40px);
+  border-radius: 20px;
+  box-shadow: 0 18px 60px #23355812;
+}
+.auth-card .brand { margin: 0 0 32px; font-size: 14px; }
+.auth-card h1 { font-size: 26px; font-weight: 700; letter-spacing: -.7px; margin: 0 0 6px; }
+.auth-card > p, .auth-card footer { font-size: 14px; color: #59627a; }
+.auth-card .form-group label { font-size: 13px; }
+.auth-card .form-group input { font-size: 16px; border-radius: 8px; }
+.auth-card .password-field input { padding-right: 66px; }
+.password-field { position: relative; }
+.password-field button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  padding: 0 14px;
+  font-size: 13px;
+  background: transparent;
+  border: none;
+}
+.auth-card a, .password-field button { color: #344a7d; font-weight: 700; }
+.auth-card .primary-button { width: 100%; padding: 13px; border-radius: 8px; font-size: 15px; }
+.auth-card .primary-button:hover { background: #27395a; }
+.auth-card .primary-button:disabled { opacity: .7; cursor: wait; }
+.auth-card footer { text-align: center; margin-top: 22px; }
+.auth-card [role=alert] { color: #a12436; margin-bottom: 16px; font-size: 14px; }
+.account-email { max-width: 18vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.profile button { white-space: nowrap; }

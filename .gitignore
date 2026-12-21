@@ -1,0 +1,6 @@
+# Local environment files in every directory
+.env
+.env.*
+!.env.example
+
+node_modules/

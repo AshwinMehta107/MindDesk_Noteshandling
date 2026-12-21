@@ -1,9 +1,21 @@
 import { Link } from "react-router-dom";
-function Cards({ data }) {
-  const date = data.createdAt ? new Date(data.createdAt).toLocaleDateString("en-GB") : "Today";
-  return <Link to={`/note/${data._id}`} className="note-card">
-    <span className="note-date">{date}</span><span className="note-action">↗</span>
-    <h3>{data.title}</h3><p className="note-copy">{data.content}</p><span className="note-footer">◷ &nbsp; just now</span>
-  </Link>;
+
+export default function Cards({ data, change, remove }) {
+  const trash = data.status === "trash";
+  const archived = data.status === "archived";
+  return <article className="note-card">
+    <Link to={"/note/" + data._id}>
+      <span className="note-date">{new Date(data.updatedAt || data.createdAt).toLocaleDateString("en-GB")}</span>
+      <h3>{data.pinned && "★ "}{data.title}</h3>
+      <p className="note-copy">{data.content}</p>
+      <small>{[data.folder, data.category].filter(Boolean).join(" · ")}</small>
+    </Link>
+    <div className="actions">
+      {!trash && <button onClick={() => change({ pinned: !data.pinned })}>{data.pinned ? "Unpin" : "Pin"}</button>}
+      <button onClick={() => change({ status: trash || archived ? "active" : "archived" })}>
+        {trash ? "Restore" : archived ? "Unarchive" : "Archive"}
+      </button>
+      <button onClick={() => remove(trash)}>{trash ? "Delete forever" : "Trash"}</button>
+    </div>
+  </article>;
 }
-export default Cards;

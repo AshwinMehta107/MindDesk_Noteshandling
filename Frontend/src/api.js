@@ -4,6 +4,7 @@ import axios from "axios";
 // when deploying the frontend separately (for example, https://api.example.com/api).
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "/api",
+  withCredentials: true,
   headers: { "Content-Type": "application/json" },
 });
 

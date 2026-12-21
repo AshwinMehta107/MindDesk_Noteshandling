@@ -1,0 +1,63 @@
+.theme {
+  position: fixed; top: 6px; right: 12px; z-index: 2;
+  border: 1px solid #cdd6e6; border-radius: 18px; padding: 5px 12px;
+  background: white; color: #344a7d; font-size: 12px; font-weight: 600;
+}
+.google { display: grid; justify-content: center; margin-top: 16px; }
+.profile-link,.toolbar,.actions,.add-directory { display: flex; gap: 10px; align-items: center; }
+.profile-link { font-size: 13px; }
+.profile .avatar { display: grid; width: 32px; height: 32px; font-size: 14px; object-fit: cover; }
+.auth-card,.form-group,.profile-link,.toolbar > * { min-width: 0; overflow-wrap: anywhere; }
+.verify,[role=status] { margin-top: 18px; font-size: 13px; }
+[role=alert] { color: #b32439; font-size: 14px; }
+.side-links,.new-note { font-size: 14px; color: #535d70; }
+.side-links a[aria-current] { font-weight: bold; color: #344a7d; }
+.side-icon { font-size: 17px; color: inherit; width: 18px; }
+.toolbar { flex-wrap: wrap; justify-content: space-between; margin-bottom: 16px; }
+.toolbar input,select {
+  font: inherit; font-size: 14px; min-width: 0; max-width: 100%;
+  background: white; border: 1px solid #dfe3ed; border-radius: 8px; padding: 10px;
+}
+.toolbar .search { display: block; flex: 1 1 200px; }
+.add-directory button { white-space: nowrap; }
+.folder-grid,.note-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,195px),1fr)); }
+.folder-grid .folder-card,.folder-grid .folder-card:nth-child(3) {
+  display: grid; gap: 6px; align-content: center; text-align: left; padding: 16px; border: none;
+  color: #202736; overflow-wrap: anywhere;
+}
+.folder-card[aria-pressed=true] { outline: 2px solid #5878b0; }
+.folder-card span,.note-date,.note-card small,.note-copy { font-size: 12px; }
+.note-card,.detail-card,.section-heading { overflow-wrap: anywhere; }
+.note-card { color: #1e2430; padding: 16px; min-height: 190px; gap: 14px; }
+.note-card h3 { font-size: 17px; }
+.note-card small { display: block; font-weight: bold; margin-top: 10px; }
+.note-copy { font-size: 14px; }
+.add-folder { font-size: 14px; min-height: 140px; }
+.actions,.button-row { flex-wrap: wrap; }
+.actions { margin-top: auto; gap: 6px; }
+.actions button,.text-btn { background: none; border: none; color: inherit; padding: 5px 0; font-size: 13px; }
+.actions button { background: #ffffff70; padding: 5px 8px; border-radius: 5px; font-size: 12px; }
+.actions button:hover { background: white; }
+.text-btn { text-decoration: underline; }
+[data-theme=dark] { color-scheme: dark; color: #ecf0fe; }
+[data-theme=dark] :is(body,.app-shell,.auth-page,.panel) { background: #141925; }
+[data-theme=dark] :is(.workspace,.sidebar,.content,.form-card,.detail-card,.theme,.add-folder) {
+  background: #202839; border-color: #38445b; color: #edf2ff;
+}
+[data-theme=dark] :is(input,textarea,select) { background: #171d29; color: white; border-color: #46526a; }
+[data-theme=dark] :is(.side-links a,.new-note,.back-link,.detail-content,.auth-card a,.brand,.password-field button) { color: #dce6ff; }
+[data-theme=dark] :is(.form-card > p,.auth-card footer,.empty-notes,.detail-meta) { color: #b6c4df; }
+[data-theme=dark] .primary-button { background: #516ca6; }
+[data-theme=dark] [role=alert] { color: #ff98a9; }
+@media(max-width:760px) {
+  .workspace,.auth-page { padding-top: 36px; }
+  .topbar { gap: 6px; }
+  .topbar h1 { font-size: 16px; }
+  .profile { gap: 6px; }
+  .side-links { gap: 24px; }
+  .profile button { padding: 8px; }
+  .toolbar select { width: 100%; }
+  .add-directory { flex-wrap: wrap; }
+  .add-directory input { width: 100%; }
+  .add-directory button { width: 100%; }
+}

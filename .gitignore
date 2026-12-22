@@ -1,6 +1,21 @@
-# Local environment files in every directory
+# Dependencies
+node_modules/
+
+# Environment variables
 .env
 .env.*
 !.env.example
 
-node_modules/
+# Build files
+dist/
+dist-ssr/
+*.local
+
+# Logs
+logs/
+*.log
+
+# Editor files
+.vscode/
+.idea/
+.DS_Store

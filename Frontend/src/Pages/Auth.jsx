@@ -42,6 +42,12 @@ export default function Auth({ signup = false, forgot = false }) {
   const label = needsCode && !sent ? "Send email code" : forgot ? "Reset password" : signup ? "Create account" : "Log in";
   return (
     <main className="auth-page">
+      <div className="auth-layout">
+        <aside className="cover">
+          <div className="brand"><span className="brand-mark" />MINO</div>
+          <img src="/notebook.svg" alt="" />
+          <p>A little space for<br />your <em>big ideas.</em></p>
+        </aside>
       <form className="auth-card form-card" onSubmit={submit}>
         <div className="brand"><span className="brand-mark" />MINO</div>
         <h1>{heading}</h1>
@@ -84,6 +90,7 @@ export default function Auth({ signup = false, forgot = false }) {
           <Link to={login ? "/signup" : "/login"}>{login ? "Sign up" : "Log in"}</Link>
         </footer>
       </form>
+      </div>
     </main>
   );
 }

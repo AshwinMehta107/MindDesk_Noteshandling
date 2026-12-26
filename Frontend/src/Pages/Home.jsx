@@ -1,3 +1,4 @@
+import Icon from "../components/Icon";
 import { useContext, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Session } from "../session";
@@ -63,8 +64,9 @@ export default function Home() {
       <header className="topbar"><h1>{headings[view] || "My notes"}</h1><Profile /></header>
       <div className="panel">
         <div className="toolbar">
+          <div className="search-box"><Icon name="search" />
           <input className="search" type="search" aria-label="Search notes" placeholder="Search notes…" value={search}
-            onChange={e => setSearch(e.target.value)} />
+            onChange={e => setSearch(e.target.value)} /></div>
           <select aria-label="Filter category" value={category} onChange={e => setCategory(e.target.value)}>
             <option value="">All categories</option>
             {categories.map(c => <option key={c}>{c}</option>)}
@@ -81,7 +83,7 @@ export default function Home() {
           <div className="folder-grid">
             {user.folders?.map(name => <button key={name} className="folder-card" aria-pressed={folder === name}
               onClick={() => setParams(folder === name ? {} : { folder: name })}>
-              <strong>{name}</strong>
+              <Icon name="folder" /><strong>{name}</strong>
               <span>{notes.filter(n => n.folder === name && n.status === "active").length} notes</span>
             </button>)}
           </div>

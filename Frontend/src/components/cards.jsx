@@ -5,7 +5,7 @@ export default function Cards({ data, change, remove }) {
   const archived = data.status === "archived";
   return <article className="note-card">
     <Link to={"/note/" + data._id}>
-      <span className="note-date">{new Date(data.updatedAt || data.createdAt).toLocaleDateString("en-GB")}</span>
+      <span className="note-date">{new Date(data.updatedAt || data.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
       <h3>{data.pinned && "★ "}{data.title}</h3>
       <p className="note-copy">{data.content}</p>
       <small>{[data.folder, data.category].filter(Boolean).join(" · ")}</small>

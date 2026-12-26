@@ -1,3 +1,4 @@
+import Icon from "./components/Icon";
 import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Home from "./Pages/Home";
@@ -52,7 +53,9 @@ function App() {
 
   return (
     <Session.Provider value={{ user, setUser, ...providers }}>
-      <button className="theme" onClick={() => setDark(!dark)}>{dark ? "☀ Light" : "☾ Dark"}</button>
+      <button className="theme" aria-label={dark ? "Use light mode" : "Use dark mode"} onClick={() => setDark(!dark)}>
+        <Icon name={dark ? "sun" : "moon"} />
+      </button>
       <BrowserRouter>
         <Routes>
           {user ? <>

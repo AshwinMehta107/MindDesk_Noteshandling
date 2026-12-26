@@ -1,6 +1,6 @@
 # MINO sign-in setup
 
-Keep the existing MongoDB URL and session secret in the root `.env`. Copy only the missing settings from `.env.example`. Keep secrets out of Git and frontend variables.
+Set `MONGODB_URL` and `SESSION_SECRET` in `Backend/.env`. Use `VITE_API_URL=/api` in `Frontend/.env` for local development. Keep secrets out of Git and frontend variables.
 
 ## Email verification and password reset
 
@@ -12,7 +12,7 @@ Without SMTP, email signup still works locally and accounts remain unverified. P
 
 ## Google sign-in
 
-Create a Google OAuth web client for this app. Add `http://localhost:5173` to its authorized JavaScript origins for local development. Add the deployed frontend origin separately when needed. Save the web client ID as `GOOGLE_CLIENT_ID` in the root `.env`. The app uses the Google Identity Services button and verifies the returned ID token on the backend. A Google account with an email already registered by password must continue using password login.
+Create a Google OAuth web client for this app. Add `http://localhost:5173` to its authorized JavaScript origins for local development. Add the deployed frontend origin separately when needed. Save the web client ID as `GOOGLE_CLIENT_ID` in `Backend/.env`. The app uses the Google Identity Services button and verifies the returned ID token on the backend. A Google account with an email already registered by password must continue using password login.
 
 ## Start and check
 

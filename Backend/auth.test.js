@@ -2,10 +2,31 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
 const mongoose = require("mongoose");
-const createApp = require("./index");
+const app = require("./index");
 const User = require("./models/User");
 const Notes = require("./models/Notes");
 const connectDB = require("./Config/dbConnection");
+
+test("the exported app serves health and retries a failed database startup", async t => {
+  const server = app.listen(0, "127.0.0.1");
+  t.after(() => server.close());
+  await require("node:events").once(server, "listening");
+  const url = "http://127.0.0.1:" + server.address().port;
+  const connect = t.mock.method(mongoose, "connect", async () => {
+    throw new Error("Simulated outage");
+  });
+  const log = t.mock.method(console, "error", () => {});
+  assert.equal((await fetch(url + "/health")).status, 200);
+  assert.equal((await fetch(url + "/api/auth/login", { method: "POST", body: "text" })).status, 415);
+  assert.equal(connect.mock.callCount(), 0);
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const response = await fetch(url + "/api/auth/me");
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(connect.mock.callCount(), attempt);
+    assert.equal(log.mock.callCount(), attempt);
+  }
+});
 
 // Opt in because the test writes temporary accounts to the configured database.
 test("sessions and note ownership", { skip: process.env.RUN_DB_TESTS !== "1" }, async t => {
@@ -13,7 +34,7 @@ test("sessions and note ownership", { skip: process.env.RUN_DB_TESTS !== "1" }, 
 
   await User.init();
   const services = {};
-  const server = createApp(services).listen(0, "127.0.0.1");
+  const server = app.createApp(services).listen(0, "127.0.0.1");
   await require("node:events").once(server, "listening");
   const url = "http://127.0.0.1:" + server.address().port + "/api";
   const account = () => ({ name: "Test User", email: randomUUID() + "@example.invalid", password: randomUUID() });

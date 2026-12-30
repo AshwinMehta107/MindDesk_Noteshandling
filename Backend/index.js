@@ -20,6 +20,7 @@ function createApp(services = require("./services")) {
   const production = process.env.NODE_ENV === "production";
   if (production && !process.env.SESSION_SECRET)
     throw new Error("Set SESSION_SECRET in production");
+  if (process.env.VERCEL) app.set("trust proxy", 1);
 
   app.use(
     cors({
@@ -27,7 +28,7 @@ function createApp(services = require("./services")) {
       credentials: true,
     }),
   );
-  app.get("/health", (req, res) => res.json({ message: "Server is running" }));
+  app.get(["/", "/health"], (req, res) => res.json({ message: "Server is running" }));
   app.use("/api", (req, res, next) => {
     res.set("Cache-Control", "no-store");
     if (
@@ -39,14 +40,19 @@ function createApp(services = require("./services")) {
     next();
   });
   app.use(express.json({ limit: "400kb" }));
-  app.use(
-    session({
+
+  // Share one Mongo client and one session store across concurrent cold-start requests.
+  async function initializeSession() {
+    if (mongoose.connection.readyState !== 1) await connectDB();
+    await User.init();
+    return session({
       name: "mino.sid",
       secret: process.env.SESSION_SECRET || randomBytes(32).toString("hex"),
       resave: false,
       saveUninitialized: false,
       store: MongoStore.create({
-        mongoUrl: process.env.MONGODB_URL,
+        client: mongoose.connection.getClient(),
+        dbName: mongoose.connection.name,
       }),
       cookie: {
         httpOnly: true,
@@ -54,8 +60,21 @@ function createApp(services = require("./services")) {
         secure: production,
         maxAge: 7 * 86400000,
       },
-    }),
-  );
+    });
+  }
+
+  let sessionReady;
+  app.use("/api", async (req, res, next) => {
+    sessionReady ??= initializeSession().catch(error => {
+      sessionReady = undefined;
+      console.error("Database initialization failed", error.name, error.code);
+      return null;
+    });
+    const handleSession = await sessionReady;
+    if (!handleSession)
+      return res.status(503).json({ message: "Database connection failed" });
+    handleSession(req, res, next);
+  });
 
   app.use("/api", async (req, res, next) => {
     if (req.session.user) {
@@ -91,20 +110,13 @@ function createApp(services = require("./services")) {
   return app;
 }
 
-async function startServer() {
-  await connectDB();
-  await User.init();
+const app = createApp();
+if (require.main === module) {
   const port = process.env.PORT || 3000;
-  createApp().listen(port, () =>
+  app.listen(port, () =>
     console.log("Server is running on port", port),
   );
 }
 
-if (require.main === module) {
-  startServer().catch((error) => {
-    console.error("Startup failed:", error.message);
-    process.exit(1);
-  });
-}
-
-module.exports = createApp;
+module.exports = app;
+module.exports.createApp = createApp;
